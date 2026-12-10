@@ -15,11 +15,11 @@ public:
     ~MainWindow() override;
 
 private slots:
-    void addTask();
-    void deleteSelectedTask();
-    void moveMovableWidget();
-    void deletePanel();
-    void demoDetaching();
+    void addTrack();              
+    void deleteSelectedTrack();   
+    void moveMovableWidget();     
+    void deletePanel();           
+    void demoDetaching();         
 
 private:
     void setupUi();
@@ -28,13 +28,13 @@ private:
     QPointer<QBoxLayout> m_rootLayout;
     QPointer<QBoxLayout> m_panelLayout;
 
-    QPointer<LogLabel> m_title;
+    QPointer<LogLabel>    m_title;
     QPointer<LogLineEdit> m_input;
-    QPointer<LogLabel> m_status;
-    QPointer<LogPanel> m_panel;
-    QPointer<LogButton> m_movable;
-    QPointer<LogButton> m_moveButton;
-    QPointer<LogButton> m_deleteButton;
+    QPointer<LogLabel>    m_status;
+    QPointer<LogPanel>    m_panel;
+    QPointer<LogButton>   m_movable;
+    QPointer<LogButton>   m_moveButton;
+    QPointer<LogButton>   m_deleteButton;
 };
 
 #endif // MAINWINDOW_H

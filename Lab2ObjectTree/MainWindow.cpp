@@ -22,57 +22,53 @@ void MainWindow::setupUi()
 {
     m_rootLayout = new QVBoxLayout(this);
 
-    // 1. Заголовок — LogLabel, ребёнок главного окна
-    m_title = new LogLabel("Трекер задач — дерево объектов QObject", this);
+    // 1. Заголовок
+    m_title = new LogLabel("Музыкальная коллекция — дерево объектов QObject", this);
     m_rootLayout->addWidget(m_title.data());
 
-    // 2. Поле ввода — LogLineEdit, ребёнок главного окна
+    // 2. Поле ввода
     m_input = new LogLineEdit(this);
-    m_input->setPlaceholderText("Название новой задачи");
+    m_input->setPlaceholderText("Исполнитель — Название трека");
     m_rootLayout->addWidget(m_input.data());
 
-    // 3. Список задач — QListWidget, ребёнок главного окна
-    QListWidget* taskList = new QListWidget(this);
-    taskList->setObjectName("taskList");
-    m_rootLayout->addWidget(taskList);
+    // 3. Список треков
+    QListWidget* trackList = new QListWidget(this);
+    trackList->setObjectName("trackList");          // было "taskList"
+    m_rootLayout->addWidget(trackList);
 
-    // 4. Панель действий — LogPanel (QFrame), ребёнок главного окна.
-    //    Внутри панели будут свои дети — при удалении панели они удалятся автоматически.
+    // Тестовые данные
+    trackList->addItem("Bohemian Rhapsody — Queen");
+    trackList->addItem("Imagine — John Lennon");
+    trackList->addItem("Smells Like Teen Spirit — Nirvana");
+
+    // 4. Панель действий
     m_panel = new LogPanel("Панель действий", this);
     m_rootLayout->addWidget(m_panel.data());
-
     m_panelLayout = new QVBoxLayout(m_panel.data());
 
-    // Кнопка «Добавить задачу» — LogButton, ребёнок панели
-    LogButton* addButton = new LogButton("Добавить задачу", m_panel.data());
-    connect(addButton, &QPushButton::clicked, this, &MainWindow::addTask);
-    m_panelLayout->addWidget(addButton);
+    LogButton* addButton = new LogButton("Добавить трек", m_panel.data());          // было "Добавить задачу"
+    connect(addButton, &QPushButton::clicked, this, &MainWindow::addTrack);          // было addTask
 
-    // Кнопка «Удалить выбранную» — LogButton, ребёнок панели
-    LogButton* deleteButton = new LogButton("Удалить выбранную", m_panel.data());
-    connect(deleteButton, &QPushButton::clicked, this, &MainWindow::deleteSelectedTask);
-    m_panelLayout->addWidget(deleteButton);
+    LogButton* deleteButton = new LogButton("Удалить выбранный трек", m_panel.data()); // было "Удалить выбранную"
+    connect(deleteButton, &QPushButton::clicked, this, &MainWindow::deleteSelectedTrack); // было deleteSelectedTask
 
-    // Перемещаемый виджет — для демонстрации setParent()
     m_movable = new LogButton("Перемещаемый виджет (в панели)", m_panel.data());
     m_panelLayout->addWidget(m_movable.data());
 
-    // 5. Кнопки управления демонстрацией — дети главного окна
+    // 5. Кнопки демонстрации — без изменений
     m_moveButton = new LogButton("Переместить виджет: панель <-> окно", this);
-    connect(m_moveButton.data(), &QPushButton::clicked,
-        this, &MainWindow::moveMovableWidget);
+    connect(m_moveButton.data(), &QPushButton::clicked, this, &MainWindow::moveMovableWidget);
     m_rootLayout->addWidget(m_moveButton.data());
 
     m_deleteButton = new LogButton("Удалить панель (deleteLater)", this);
-    connect(m_deleteButton.data(), &QPushButton::clicked,
-        this, &MainWindow::deletePanel);
+    connect(m_deleteButton.data(), &QPushButton::clicked, this, &MainWindow::deletePanel);
     m_rootLayout->addWidget(m_deleteButton.data());
 
     LogButton* detachButton = new LogButton("Демо setParent(nullptr)", this);
     connect(detachButton, &QPushButton::clicked, this, &MainWindow::demoDetaching);
     m_rootLayout->addWidget(detachButton);
 
-    // 6. Статус — LogLabel, ребёнок главного окна
+    // 6. Статус
     m_status = new LogLabel("Статус: окно создано", this);
     m_status->setWordWrap(true);
     m_rootLayout->addWidget(m_status.data());
@@ -90,33 +86,33 @@ void MainWindow::setStatus(const QString& text)
     }
 }
 
-void MainWindow::addTask()
+void MainWindow::addTrack()
 {
     if (m_input.isNull()) return;
     QString text = m_input->text().trimmed();
     if (text.isEmpty()) {
-        setStatus("Введите название задачи.");
+        setStatus("Введите исполнителя и название трека.");
         return;
     }
-    QListWidget* list = findChild<QListWidget*>("taskList");
+    QListWidget* list = findChild<QListWidget*>("trackList");
     if (list) {
         list->addItem(text);
         m_input->clear();
-        setStatus("Задача добавлена: " + text);
+        setStatus("Трек добавлена: " + text);
     }
 }
 
-void MainWindow::deleteSelectedTask()
+void MainWindow::deleteSelectedTrack()
 {
-    QListWidget* list = findChild<QListWidget*>("taskList");
+    QListWidget* list = findChild<QListWidget*>("trackList");
     if (!list) return;
     QListWidgetItem* item = list->currentItem();
     if (!item) {
-        setStatus("Выберите задачу для удаления.");
+        setStatus("Выберите трек для удаления.");
         return;
     }
     delete item;
-    setStatus("Задача удалена.");
+    setStatus("Трек удален.");
 }
 
 void MainWindow::moveMovableWidget()
